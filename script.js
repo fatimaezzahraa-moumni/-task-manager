@@ -1,4 +1,4 @@
-// Tâches affichées au démarrage de l'application
+// Tâches affichées au démarrage
 const tasks = [
   { title: "Préparer le cours DevOps", done: true },
   { title: "Corriger les TP", done: false },
@@ -9,7 +9,7 @@ const list = document.getElementById("task-list");
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 
-// Affiche toutes les tâches dans la page
+// Afficher les tâches
 function render() {
   list.innerHTML = "";
 
@@ -32,13 +32,24 @@ function render() {
       label.className = "done";
     }
 
+    // Bouton supprimer
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Supprimer";
+
+    deleteButton.addEventListener("click", function () {
+      tasks.splice(index, 1);
+      render();
+    });
+
     item.appendChild(box);
     item.appendChild(label);
+    item.appendChild(deleteButton);
+
     list.appendChild(item);
   });
 }
 
-// Ajoute une tâche lorsque le formulaire est envoyé
+// Ajouter une tâche
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
